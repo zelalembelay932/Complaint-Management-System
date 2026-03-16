@@ -1,0 +1,51 @@
+{% extends "admin_base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Search Results</h1>
+     <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+  </div>
+   <p>Showing results for query: <strong>"{{ request.args.get('q', '') }}"</strong></p>
+  {% if complaints %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Submitted</th>
+              <th>Name</th>
+              <th>Contact</th>
+              <th>Department</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Response</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for complaint in complaints %}
+            <tr>
+              <td>{{ complaint.id }}</td>
+              <td>{{ complaint.submitted_at.strftime('%Y-%m-%d %H:%M') if complaint.submitted_at else 'N/A' }}</td>
+              <td>{{ complaint.first_name }} {{ complaint.last_name }}</td>
+              <td>{{ complaint.email }}<br>{{ complaint.phone }}</td>
+              <td>{{ complaint.department }}</td>
+              <td><small>{{ complaint.description | truncate(100) }}</small></td>
+              <td>
+                  <span class="badge bg-{{ 'success' if complaint.status == 'Resolved' else ('warning' if complaint.status == 'Pending' else 'info') }}">
+                      {{ complaint.status }}
+                  </span>
+              </td>
+              <td><small>{{ complaint.admin_response | truncate(100) if complaint.admin_response else 'N/A' }}</small></td>
+              <td>
+                 <!-- Simplified view for search results, link to full view or add modal -->
+                 <a href="{{ url_for('all_complaints') }}#complaint-{{ complaint.id }}" class="btn btn-sm btn-outline-primary">View/Respond</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+    </div>
+  {% else %}
+    <div class="alert alert-warning">No complaints found matching your search query.</div>
+  {% endif %}
+{% endblock %}

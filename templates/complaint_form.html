@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2 class="text-center mb-4">Complaint Form APTC</h2>
+  <form method="POST" action="{{ url_for('submit_complaint') }}" class="needs-validation" novalidate>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="first_name" class="form-label">First Name</label>
+        <input type="text" name="first_name" id="first_name" class="form-control" required>
+        <div class="invalid-feedback">Please enter your first name.</div>
+      </div>
+      <div class="col-md-6">
+        <label for="last_name" class="form-label">Last Name</label>
+        <input type="text" name="last_name" id="last_name" class="form-control" required>
+         <div class="invalid-feedback">Please enter your last name.</div>
+      </div>
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="phone" class="form-label">Phone Number (e.g., +1234567890)</label>
+        <input type="tel" name="phone" id="phone" class="form-control" pattern="^\+[1-9]\d{1,14}$" required>
+         <div class="invalid-feedback">Please enter a valid phone number including country code (e.g., +1234567890).</div>
+      </div>
+      <div class="col-md-6">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" name="email" id="email" class="form-control" required>
+         <div class="invalid-feedback">Please enter a valid email address.</div>
+      </div>
+    </div>
+    <div class="mb-3 password-wrapper">
+      <label for="user_password" class="form-label">Password</label>
+      <input type="password" name="user_password" id="user_password" class="form-control" required minlength="6">
+      <i id="togglePasswordIcon" class="bi bi-eye-fill toggle-password" onclick="togglePasswordVisibility('user_password', 'togglePasswordIcon')"></i>
+      <div class="invalid-feedback">Password must be at least 6 characters long.</div>
+      <div class="form-text">This will be used for your user login. Keep it secure.</div>
+    </div>
+    <hr class="my-4">
+    <h4 class="mb-3">Incident Details</h4>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="date_of_incident" class="form-label">Date of Incident</label>
+        <input type="date" name="date_of_incident" id="date_of_incident" class="form-control" required>
+         <div class="invalid-feedback">Please select the date of the incident.</div>
+      </div>
+      <div class="col-md-6">
+        <label for="time_of_incident" class="form-label">Time of Incident (Optional)</label>
+        <input type="time" name="time_of_incident" id="time_of_incident" class="form-control">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="place_of_incident" class="form-label">Place of Incident (General Location)</label>
+      <input type="text" name="place_of_incident" id="place_of_incident" class="form-control" placeholder="e.g., Main Street, City Center">
+    </div>
+    <div class="mb-3">
+      <label for="street_address" class="form-label">Street Address (Optional)</label>
+      <input type="text" name="street_address" id="street_address" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="street_address2" class="form-label">Street Address Line 2 (Optional)</label>
+      <input type="text" name="street_address2" id="street_address2" class="form-control">
+    </div>
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <label for="region" class="form-label">Region/State (Optional)</label>
+        <input type="text" name="region" id="region" class="form-control">
+      </div>
+      <div class="col-md-4">
+        <label for="postal_code" class="form-label">Postal/Zip Code (Optional)</label>
+        <input type="text" name="postal_code" id="postal_code" class="form-control">
+      </div>
+      <div class="col-md-4">
+        <label for="country" class="form-label">Country</label>
+        <input type="text" name="country" id="country" class="form-control" value="Ethiopia" required>
+         <div class="invalid-feedback">Please specify the country.</div>
+      </div>
+    </div>
+     <hr class="my-4">
+     <h4 class="mb-3">Complaint Details</h4>
+    <div class="mb-3">
+      <label for="department" class="form-label">Relevant Department</label>
+      <select name="department" id="department" class="form-select" required>
+        <option value="" disabled selected>Please select...</option>
+        <option value="Finance">Finance</option>
+        <option value="HR">Human Resources</option>
+        <option value="Operations">Operations</option>
+        <option value="Customer Service">Customer Service</option>
+        <option value="IT">IT Department</option>
+        <option value="Sales">Sales</option>
+        <option value="Other">Other</option>
+      </select>
+       <div class="invalid-feedback">Please select the relevant department.</div>
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Description of Complaint</label>
+      <textarea name="description" id="description" rows="5" class="form-control" required></textarea>
+       <div class="invalid-feedback">Please provide a description of your complaint.</div>
+    </div>
+    <div class="mb-3">
+      <label for="impact" class="form-label">Impact on You/Customer Experience (Optional)</label>
+      <textarea name="impact" id="impact" rows="3" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg">Submit Complaint</button>
+  </form>
+{% endblock %}
+{% block extra_js %}
+<script>
+// Example starter JavaScript for disabling form submissions if there are invalid fields
+(function () {
+  'use strict'
+  // Fetch all the forms we want to apply custom Bootstrap validation styles to
+  var forms = document.querySelectorAll('.needs-validation')
+  // Loop over them and prevent submission
+  Array.prototype.slice.call(forms)
+    .forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+})()
+</script>
+{% endblock %}

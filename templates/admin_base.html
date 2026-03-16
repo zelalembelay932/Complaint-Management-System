@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Complaint Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    /* Custom styles for admin dashboard */
+    body { background-color: #f8f9fa; }
+    .sidebar { background-color: #212529; min-height: 100vh; color: #fff; } /* Darker sidebar */
+    .sidebar .nav-link { color: #adb5bd; padding: 0.75rem 1rem; } /* Lighter text */
+    .sidebar .nav-link .bi { margin-right: 8px; vertical-align: text-bottom;} /* Icon spacing */
+    .sidebar .nav-link:hover, .sidebar .nav-link.active {
+      background-color: #495057;
+      color: #fff;
+    }
+    .content { padding: 20px; }
+    .card-custom {
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border: none;
+      margin-bottom: 20px;
+    }
+     /* Ensure content area takes remaining height */
+    .main-content-area { min-height: calc(100vh - 56px); } /* Adjust 56px based on navbar height */
+  </style>
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{{ url_for('admin_dashboard') }}">Admin Panel</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav id="adminSidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+        <div class="position-sticky pt-3">
+          <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'all_complaints' %}active{% endif %}" href="{{ url_for('all_complaints') }}"><i class="bi bi-list-task"></i> All Complaints</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'solved_complaints' %}active{% endif %}" href="{{ url_for('solved_complaints') }}"><i class="bi bi-check-circle"></i> Solved Complaints</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'admin_password_reset' %}active{% endif %}" href="{{ url_for('admin_password_reset') }}"><i class="bi bi-key"></i> Reset Password</a></li>
+          </ul>
+        </div>
+      </nav>
+      <!-- Main Content -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 content main-content-area">
+         {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+         {% endwith %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   <script>
+    // Toggle password visibility
+    function togglePasswordVisibility(fieldId, iconId) {
+      const passwordField = document.getElementById(fieldId);
+      const eyeIcon = document.getElementById(iconId);
+      if (passwordField && eyeIcon) {
+        if (passwordField.type === "password") {
+          passwordField.type = "text";
+          eyeIcon.classList.remove("bi-eye-fill");
+          eyeIcon.classList.add("bi-eye-slash-fill");
+        } else {
+          passwordField.type = "password";
+          eyeIcon.classList.remove("bi-eye-slash-fill");
+          eyeIcon.classList.add("bi-eye-fill");
+        }
+      }
+    }
+  </script>
+  {% block extra_js %}{% endblock %} <!-- Placeholder for page-specific JS -->
+</body>
+</html>

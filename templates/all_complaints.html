@@ -1,0 +1,103 @@
+{% extends "admin_base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">All APTC Complaints</h1>
+  </div>
+  <div class="table-responsive">
+      <table class="table table-striped table-hover table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Submitted</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Department</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Response</th>
+            <th style="min-width: 250px;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for complaint in complaints %}
+          <tr id="complaint-{{ complaint.id }}"> {# Add ID for linking from search #}
+            <td>{{ complaint.id }}</td>
+            <td>{{ complaint.submitted_at.strftime('%Y-%m-%d %H:%M') if complaint.submitted_at else 'N/A' }}</td>
+            <td>{{ complaint.first_name }} {{ complaint.last_name }}</td>
+            <td>{{ complaint.email }}<br>{{ complaint.phone }}</td>
+            <td>{{ complaint.department }}</td>
+             <td>
+              <small>{{ complaint.description | truncate(150) }}</small>
+              {% if complaint.description|length > 150 %}
+              <a href="#" data-bs-toggle="modal" data-bs-target="#descModal{{ complaint.id }}">More</a>
+              <!-- Description Modal -->
+              <div class="modal fade" id="descModal{{ complaint.id }}" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Full Description (ID: {{ complaint.id }})</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                       <p><strong>Incident Date:</strong> {{ complaint.date_of_incident.strftime('%Y-%m-%d') if complaint.date_of_incident else 'N/A' }} {{ complaint.time_of_incident or '' }}</p>
+                       <p><strong>Location:</strong> {{ complaint.place_of_incident or 'N/A' }}</p>
+                       <p><strong>Impact:</strong> {{ complaint.impact or 'N/A' }}</p>
+                       <hr>
+                       <p>{{ complaint.description }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+            </td>
+            <td>
+                <span class="badge bg-{{ 'success' if complaint.status == 'Resolved' else ('warning' if complaint.status == 'Pending' else 'info') }}">
+                    {{ complaint.status }}
+                </span>
+            </td>
+            <td>
+              <small>{{ complaint.admin_response | truncate(100) if complaint.admin_response else 'N/A' }}</small>
+               {% if complaint.admin_response and complaint.admin_response|length > 100 %}
+                 <a href="#" data-bs-toggle="modal" data-bs-target="#respModal{{ complaint.id }}">More</a>
+                 <!-- Response Modal -->
+                  <div class="modal fade" id="respModal{{ complaint.id }}" tabindex="-1">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title">Admin Response (ID: {{ complaint.id }})</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                          <p>{{ complaint.admin_response }}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+               {% endif %}
+            </td>
+            <td>
+              <form method="POST" action="{{ url_for('admin_respond') }}">
+                <input type="hidden" name="complaint_id" value="{{ complaint.id }}">
+                <input type="hidden" name="redirect_to" value="all_complaints"> <!-- Tell backend where to redirect -->
+                <div class="mb-2">
+                  <textarea name="admin_response" class="form-control form-control-sm" rows="2" placeholder="Enter response..." required>{{ complaint.admin_response or '' }}</textarea>
+                </div>
+                <div class="input-group input-group-sm mb-2">
+                    <label class="input-group-text" for="status-all-{{ complaint.id }}">Status</label>
+                    <select name="status" id="status-all-{{ complaint.id }}" class="form-select form-select-sm" required>
+                        <option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                        <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-sm btn-success w-100"><i class="bi bi-check-lg"></i> Update</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="9" class="text-center">No complaints found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "admin_base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Solved Complaints</h1>
+  </div>
+   <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Submitted</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Admin Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for complaint in complaints %}
+          <tr>
+            <td>{{ complaint.id }}</td>
+            <td>{{ complaint.submitted_at.strftime('%Y-%m-%d %H:%M') if complaint.submitted_at else 'N/A' }}</td>
+            <td>{{ complaint.first_name }} {{ complaint.last_name }}</td>
+            <td>{{ complaint.department }}</td>
+            <td><small>{{ complaint.description | truncate(150) }}</small></td>
+            <td><span class="badge bg-success">{{ complaint.status }}</span></td>
+            <td><small>{{ complaint.admin_response or 'N/A' }}</small></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" class="text-center">No solved complaints found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+  </div>
+{% endblock %}

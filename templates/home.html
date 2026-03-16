@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <h1 class="display-4 fw-bold">APTC COMPLAINT MANAGEMENT SYSTEM</h1>
+    <p class="lead">File your complaint, track it, and let our admin manage and respond.</p>
+    <hr class="my-4">
+    <p>Quickly file a new complaint or login to view your existing ones.</p>
+    <a class="btn btn-primary btn-lg me-2" href="{{ url_for('complaint_form') }}" role="button">File a Complaint</a>
+    <a class="btn btn-secondary btn-lg" href="{{ url_for('user_login') }}" role="button">User Login</a>
+  </div>
+{% endblock %}

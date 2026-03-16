@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <h2 class="text-center mb-4">Admin Login</h2>
+     <div class="card">
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_login') }}">
+              <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" name="username" id="username" class="form-control" required>
+              </div>
+              <div class="mb-3 password-wrapper">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" id="password" class="form-control" required>
+                 <i id="togglePasswordIcon" class="bi bi-eye-fill toggle-password" onclick="togglePasswordVisibility('password', 'togglePasswordIcon')"></i>
+              </div>
+              {% if error %}
+                <div class="alert alert-danger py-2">{{ error }}</div>
+              {% endif %}
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+        </div>
+     </div>
+  </div>
+</div>
+{% endblock %}

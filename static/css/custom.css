@@ -1,0 +1,56 @@
+/* complaint_management_system/static/css/custom.css */
+
+/* Example custom style */
+body {
+  font-family: sans-serif;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  z-index: 2; /* Ensure icon is clickable over input */
+  color: #6c757d; /* Bootstrap secondary color */
+}
+
+.card-custom {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: none;
+  margin-bottom: 1.5rem; /* Consistent spacing */
+}
+
+/* Adjust body padding if using fixed navbar */
+body {
+    padding-top: 70px; /* Adjust based on your navbar height */
+}
+
+/* Sidebar adjustments (example) */
+.sidebar {
+    position: sticky;
+    top: 56px; /* Height of the top navbar */
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+}
+
+/* Ensure main content doesn't get hidden */
+.main-content-area {
+    padding-top: 1.5rem;
+}
+
+/* Badge styling consistency */
+.badge {
+    font-size: 0.8em;
+    padding: 0.4em 0.6em;
+}
+
+/* Table action column width */
+th.action-column, td.action-column {
+    min-width: 220px; /* Adjust as needed */
+}
+

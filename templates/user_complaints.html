@@ -1,0 +1,45 @@
+{% extends "user_base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+      <h1 class="h2">Your Complaints</h1>
+      <a href="{{ url_for('complaint_form') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus-circle"></i> File New Complaint</a>
+  </div>
+  <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Submitted</th>
+            <th>Incident Date</th>
+            <th>Department</th>
+            <th>Description</th>
+            <th>Impact</th>
+            <th>Status</th>
+            <th>Admin Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in complaints %}
+          <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.submitted_at.strftime('%Y-%m-%d %H:%M') if c.submitted_at else 'N/A' }}</td>
+            <td>{{ c.date_of_incident.strftime('%Y-%m-%d') if c.date_of_incident else 'N/A' }} {{ c.time_of_incident or '' }}</td>
+            <td>{{ c.department }}</td>
+            <td>{{ c.description }}</td>
+            <td>{{ c.impact or 'N/A' }}</td>
+            <td>
+                <span class="badge bg-{{ 'success' if c.status == 'Resolved' else ('warning' if c.status == 'Pending' else 'info') }}">
+                    {{ c.status }}
+                </span>
+            </td>
+            <td>{{ c.admin_response or 'No response yet' }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" class="text-center">No complaints found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+  </div>
+{% endblock %}

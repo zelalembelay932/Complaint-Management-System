@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <h2 class="text-center mb-4">User Login</h2>
+    <div class="card">
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('user_login') }}">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" name="email" id="email" class="form-control" required>
+          </div>
+          <div class="mb-3 password-wrapper">
+            <label for="user_password" class="form-label">Password</label>
+            <input type="password" name="user_password" id="user_password" class="form-control" required>
+             <i id="togglePasswordIcon" class="bi bi-eye-fill toggle-password" onclick="togglePasswordVisibility('user_password', 'togglePasswordIcon')"></i>
+          </div>
+          {% if error %}
+            <div class="alert alert-danger py-2">{{ error }}</div>
+          {% endif %}
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+      </div>
+    </div>
+     <p class="text-center mt-3">Don't have an account? <a href="{{ url_for('complaint_form') }}">File a complaint to register</a>.</p>
+  </div>
+</div>
+{% endblock %}

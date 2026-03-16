@@ -1,0 +1,7 @@
+Flask>=2.0
+mysql-connector-python>=8.0
+twilio>=7.0
+Jinja2>=3.0
+# Add Werkzeug if/when implementing password hashing
+# Werkzeug>=2.0
+install this # python -m pip install -r requirements.txt
